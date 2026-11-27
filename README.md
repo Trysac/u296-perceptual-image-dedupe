@@ -4,8 +4,10 @@ Find duplicate and near-duplicate images with deterministic perceptual hashes, b
 
 ## Installation
 
+Not published to PyPI yet. Install it from GitHub:
+
 ```bash
-pip install trysac-perceptual-image-dedupe
+pip install "git+https://github.com/Trysac/u296-perceptual-image-dedupe"
 ```
 
 ## Usage

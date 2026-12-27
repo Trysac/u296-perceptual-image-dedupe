@@ -33,7 +33,21 @@ perceptual-image-dedupe ./photos --method dhash --recursive
 - PNM: P2, P3, P5, P6 (maxval 1-255, comments allowed in the header)
 - PNG: 8-bit non-interlaced, color types 0 (gray), 2 (RGB), 4 (gray+alpha), 6 (RGBA), all five filter types, chunk CRC checked, and IHDR dimensions checked against `max_pixels` before inflating.
 
-JPEG, WebP and GIF are out of scope: convert them first.
+JPEG, WebP and GIF are out of scope: convert them first. The command line skips them too, so convert into PNG before scanning, for example with [Pillow](https://pypi.org/project/pillow/) (not a dependency of this package):
+
+```python
+from io import BytesIO
+
+from PIL import Image
+
+from perceptual_image_dedupe import image_hash, load_image
+
+
+def hash_any(path: str) -> int:
+    buffer = BytesIO()
+    Image.open(path).convert("RGB").save(buffer, "PNG")
+    return image_hash(load_image(buffer.getvalue()), "dhash")
+```
 
 ## Hash methods
 

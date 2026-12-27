@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- README shows how to hash JPEG and other formats by converting them first; they are still not read.
+
 ### Added
 
 - Added perceptual image deduplication library with bounded PNM/PNG decoding, ahash/dhash/phash, Hamming distance, deterministic grouping, and CLI.
